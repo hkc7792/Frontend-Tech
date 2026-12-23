@@ -1,0 +1,36 @@
+<main>
+  <h1>Task Manager</h1>
+  <!-- 1. Add Task Form -->
+  <form (ngSubmit)="addTask()">
+    <input
+      type="text"
+      placeholder="What needs to be done?"
+      [ngModel]="newTaskTitle()"
+      (ngModelChange)="newTaskTitle.set($event)"
+      name="taskTitle"
+    />
+    <button type="submit">Add Task</button>
+  </form>
+
+  <!-- 2. Filter Buttons -->
+  <div>
+    <button type="button" (click)="filter.set('all')">All</button>
+    <button type="button" (click)="filter.set('active')">Active</button>
+    <button type="button" (click)="filter.set('completed')">Completed</button>
+  </div>
+
+  <hr />
+
+  <!-- 3. Filtered Task List -->
+  <ul>
+    @for (task of filteredTasks(); track task.id) {
+      <li>
+        <input type="checkbox" [checked]="task.completed" (change)="toggleTask(task.id)" />
+        <span>{{ task.title }}</span>
+        <button type="button" (click)="deleteTask(task.id)">Delete</button>
+      </li>
+    } @empty {
+      <p>No tasks to show here.</p>
+    }
+  </ul>
+</main>
